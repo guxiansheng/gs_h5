@@ -1,0 +1,276 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px;
+  position: relative;
+  background: transparent;
+  overflow-y: auto; /* Enable scrolling if needed */
+  justify-content: flex-start;
+  padding-top: calc(88px + env(safe-area-inset-top)); /* Dynamic top padding */
+  padding-bottom: calc(32px + env(safe-area-inset-bottom)); /* Dynamic bottom padding */
+}
+
+/* Cinematic Background - Animated Nebulas */
+.cinematicBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: var(--bg-gradient-deep);
+  overflow: hidden;
+}
+
+.orb1 {
+  position: absolute;
+  top: -10%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(43, 144, 245, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: orbit1 10s infinite linear;
+}
+
+.orb2 {
+  position: absolute;
+  bottom: -10%;
+  left: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(43, 144, 245, 0.1) 0%, transparent 70%);
+  filter: blur(60px);
+  animation: orbit2 15s infinite ease-in-out alternate;
+}
+
+
+@keyframes orbit1 {
+  0% { transform: rotate(0deg) translate(50px) rotate(0deg); }
+  100% { transform: rotate(360deg) translate(50px) rotate(-360deg); }
+}
+
+@keyframes orbit2 {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.2); }
+}
+
+/* Standard Back Button */
+.backButton {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 16px;
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 8px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  animation: heroEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+/* New Brand Header Styles */
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.logoIcon {
+  width: 56px;
+  height: 56px;
+  background: rgba(43, 144, 245, 0.1);
+  border: 1px solid rgba(43, 144, 245, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(43, 144, 245, 0.15);
+  overflow: hidden;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandNameEn {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.brandNameCn {
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+  font-weight: 500;
+}
+
+.pageTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-top: 4px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  padding-left: 2px;
+}
+
+/* Cool Animation Banner */
+.welcomeBanner {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(43, 144, 245, 0.05);
+  border: 1px solid rgba(43, 144, 245, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glowingText {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2B90F5;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(43, 144, 245, 0.5);
+  animation: textPulse 2s infinite ease-in-out;
+}
+
+.scanLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: #2B90F5;
+  box-shadow: 0 0 15px 2px #2B90F5;
+  animation: scan 3s infinite linear;
+  opacity: 0.5;
+}
+
+@keyframes scan {
+  0% { left: -10%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 110%; opacity: 0; }
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; text-shadow: 0 0 20px rgba(43, 144, 245, 0.8); }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.captchaRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.captchaInput {
+  flex: 1;
+}
+
+/* Agreement Checkbox */
+.agreementSection {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.checkbox.checked {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.agreementText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--primary-color);
+  text-decoration: none;
+  margin: 0 4px;
+  position: relative;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.registerText {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.registerLink {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  position: relative;
+  cursor: pointer;
+}
+
+@keyframes heroEnter {
+  0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}

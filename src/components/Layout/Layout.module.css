@@ -1,0 +1,23 @@
+.layout {
+  width: 100%;
+  min-height: 100vh;
+  /* background: var(--bg-primary); - Removed to show body background */
+  display: flex;
+  flex-direction: column;
+  /* 顶部安全区域适配 */
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+}
+
+.content {
+  flex: 1;
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-area-inset-bottom) + var(--spacing-md));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 页面进入动画 */
+.content {
+  animation: fadeIn var(--transition-normal);
+}
+

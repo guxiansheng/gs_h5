@@ -1,0 +1,540 @@
+.container {
+  height: 100vh;
+  /* Use transparent background to show global grid */
+  background: transparent;
+  color: var(--text-primary);
+  /* Remove all padding from container to allow chatList to fill screen */
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header Styles - Copied from CustomerService */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center title */
+  padding: 12px 16px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  height: calc(60px + env(safe-area-inset-top));
+  
+  /* Default: Transparent */
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.backButton {
+  position: absolute;
+  left: 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px;
+  margin-left: -8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  opacity: 1; /* Always visible */
+  letter-spacing: -0.5px;
+  /* 标题长度限制 */
+  max-width: calc(100vw - 140px); /* 减去左右按钮和padding的空间 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 禁言按钮 */
+.muteButton {
+  position: absolute;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.muteButton:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.muteButton:active {
+  transform: scale(0.95);
+}
+
+.muteButton.muted {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.muteButton.muted:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.muteButton.loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.muteButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Chat List */
+.chatList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  /* Add top padding to avoid hiding behind header */
+  padding-top: calc(60px + env(safe-area-inset-top) + 16px);
+  /* Add bottom padding to avoid hiding behind input area */
+  padding-bottom: calc(80px + env(safe-area-inset-bottom) + 16px);
+  overflow-y: auto;
+  z-index: 1; /* Ensure behind header/footer */
+}
+
+.emptyContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.messageItem {
+  display: flex;
+  gap: 12px;
+  max-width: 85%;
+}
+
+.messageLeft {
+  align-self: flex-start;
+}
+
+.messageRight {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  margin-top: 2px; /* Align with top of bubble or name */
+  overflow: hidden;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.messageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.username {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-left: 4px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  position: relative;
+  white-space: pre-wrap; /* 保持换行 */
+}
+
+.messageLeft .bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  border-top-left-radius: 4px;
+}
+
+.messageRight .bubble {
+  background: rgba(43, 144, 245, 0.2);
+  border: 1px solid rgba(43, 144, 245, 0.3);
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.messageImage {
+  max-width: 200px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  display: block;
+}
+
+.time {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+  margin-left: 4px;
+}
+
+.messageRight .time {
+  text-align: right;
+  margin-right: 4px;
+}
+
+/* Input Area */
+.inputArea {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* Solid background color as requested */
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  
+  padding: 12px 16px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 50;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+  /* 用于禁言提示的定位 */
+}
+
+.uploadBtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.uploadBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.uploadBtn:active {
+  transform: scale(0.95);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(43, 144, 245, 0.05);
+}
+
+.uploadBtn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.inputWrapper {
+  flex: 1;
+  background: #111;
+  border-radius: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: rgba(43, 144, 245, 0.5);
+  background: #161616;
+  box-shadow: 0 0 0 2px rgba(43, 144, 245, 0.1);
+}
+
+.input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 15px;
+  padding: 0;
+  height: 20px;
+  line-height: 20px;
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.sendBtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--primary-color);
+  color: #000;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 15px rgba(43, 144, 245, 0.3);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.sendBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sendBtn:hover::after {
+  opacity: 1;
+}
+
+.sendBtn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 5px rgba(43, 144, 245, 0.5);
+}
+
+.sendBtn.disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.2);
+  cursor: not-allowed;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Image Modal */
+.imageModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.fullscreenImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.closeBtn {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 20px;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 2001;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+
+.closeBtn:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Upload Progress Styles */
+.uploadBtn.uploading {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.uploadProgress {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressCircle {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progressCircleBg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 3;
+}
+
+.progressCircleFill {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease;
+}
+
+.progressText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8px;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* 头像可点击样式（群主可踢人） */
+.avatarClickable {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.avatarClickable:hover {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+
+.avatarClickable:active {
+  transform: scale(0.95);
+}
+
+/* 禁言状态样式 */
+.mutedTip {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.mutedBtn {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mutedInput {
+  opacity: 0.6;
+}
+
+.mutedInput .input {
+  cursor: not-allowed;
+}
+
+.mutedSendBtn {
+  cursor: not-allowed;
+}
+
+/* 链接样式 */
+.linkText {
+  color: var(--primary-color);
+  text-decoration: underline;
+  cursor: pointer;
+  word-break: break-all;
+  transition: all 0.2s ease;
+  display: inline;
+}
+
+.linkText:hover {
+  color: #60A5FA;
+  text-decoration: underline;
+}
+
+.linkText:active {
+  color: #3B82F6;
+  opacity: 0.8;
+}
+
+/* 为包含链接的气泡添加特殊样式 */
+.messageLeft .bubble .linkText {
+  color: #60A5FA;
+}
+
+.messageRight .bubble .linkText {
+  color: #93C5FD;
+  text-decoration: underline;
+}
+
+.messageLeft .bubble .linkText:active,
+.messageRight .bubble .linkText:active {
+  opacity: 0.7;
+}

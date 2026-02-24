@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo3.png" />
+    <!-- PWA Immersive Config -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- iOS Specific -->
+    <meta name="app-config" content="fullscreen=yes,useHistoryState=yes,transition=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="寰球智投" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    
+    <!-- Theme Color (Matches Manifest) -->
+    <meta name="theme-color" content="#000103" />
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="/logo3.png" />
+    
+    <meta name="google" content="notranslate" />
+    <meta name="description" content="GS H5 移动端沉浸式应用" />
+    <title>寰球智投</title>
+    <style>
+      html, body {
+        background-color: #000103; /* Deep black to match theme */
+        margin: 0;
+        padding: 0;
+        /* Prevent elastic scrolling on iOS body */
+        overscroll-behavior-y: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      #root {
+        height: 100%;
+        /* Allow scrolling inside root */
+        overflow-y: auto;
+        overscroll-behavior-y: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

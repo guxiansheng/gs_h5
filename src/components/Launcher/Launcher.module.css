@@ -1,0 +1,156 @@
+.launcher {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+    radial-gradient(circle at 85% 15%, rgba(96, 56, 216, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(43, 144, 245, 0.04) 0%, transparent 40%),
+    var(--bg-gradient-deep);
+  background-size: 30px 30px, 30px 30px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  z-index: 2147483647; /* Ensure it covers everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.75s ease-out, visibility 0.75s ease-out;
+  overflow: hidden;
+}
+
+.exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  transform: translateY(-5vh); /* 整体向上移动 */
+}
+
+.logoContainer {
+  position: relative;
+  width: 80px; /* 缩小 Logo 容器：120px -> 80px */
+  height: 80px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: 
+    logoPath 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    logoPulse 2.5s ease-in-out infinite alternate 1.4s;
+  z-index: 2;
+  filter: drop-shadow(0 0 15px rgba(43, 144, 245, 0.3));
+}
+
+.titleWrapper {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+  padding: 0 10px;
+}
+
+.title {
+  font-size: 36px; /* 缩小标题：48px -> 36px */
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 6px;
+  margin: 0;
+  position: relative;
+  background: linear-gradient(135deg, #fff 20%, rgba(255, 255, 255, 0.6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scanLight {
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: scan 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: 0.8s;
+}
+
+.slogan {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 8px;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(5px);
+  animation: sloganFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+}
+
+@keyframes logoPulse {
+  0% { filter: drop-shadow(0 0 15px rgba(43, 144, 245, 0.3)); transform: scale(1); }
+  100% { filter: drop-shadow(0 0 25px rgba(43, 144, 245, 0.5)); transform: scale(1.05); }
+}
+
+@keyframes logoPath {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(30px);
+    filter: blur(15px) brightness(2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes titleScale {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(10px);
+    letter-spacing: 12px;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    letter-spacing: 6px;
+  }
+}
+
+@keyframes scan {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+
+@keyframes sloganFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}

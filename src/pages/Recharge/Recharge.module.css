@@ -1,0 +1,277 @@
+.container {
+  min-height: 100vh;
+  background-color: transparent;
+  color: var(--text-primary);
+  padding-top: calc(70px + env(safe-area-inset-top)); 
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  padding-left: 16px;
+  padding-right: 16px;
+  position: relative;
+  overflow-y: auto;
+}
+
+/* Header Styles - Scroll Effect */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center title */
+  padding: 12px 16px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  height: calc(60px + env(safe-area-inset-top));
+  
+  /* Default: Transparent */
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.backButton {
+  position: absolute;
+  left: 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px;
+  margin-left: -8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.historyBtn {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px;
+  margin-right: -8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  opacity: 1; /* Always visible */
+  letter-spacing: -0.5px;
+}
+
+/* Main Card Styles - Match Home Assets Panel */
+.card {
+  position: relative;
+  /* Unified background with Home assets panel */
+  background: var(--glass-bg-gradient-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Background Top Line Effect */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.networkSection {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.amountSection {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.networkSelector {
+  width: 100%;
+  /* Match Address Box Style */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: not-allowed;
+  opacity: 1;
+  transition: all 0.2s ease;
+}
+
+.networkSelector.clickable {
+  cursor: pointer;
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+.networkSelector.clickable:active {
+  background: rgba(255, 255, 255, 0.08);
+  transform: scale(0.99);
+}
+
+.addressSection {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.addressBox {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.addressText {
+  font-size: 12px; /* Monospace is wider */
+  color: var(--text-primary);
+  word-break: break-all;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.copyButton {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s;
+}
+
+.copyButton:active {
+  opacity: 0.7;
+}
+
+/* Action Buttons */
+.actionButtons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.serviceTip {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* Instructions Section */
+.instructions {
+  background: var(--glass-bg-card); /* Optimized bg */
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.instructionsTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.instructionsTitle::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--primary-color);
+}
+
+.instructionsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.instructionItem {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.bullet {
+  color: var(--primary-color);
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 0;
+}

@@ -1,0 +1,320 @@
+.container {
+  min-height: 100vh;
+  /* Use transparent background to show global grid */
+  background: transparent;
+  padding: 80px 16px 20px;
+  /* Header fixed positioning compensation */
+  padding-top: calc(70px + env(safe-area-inset-top));
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Header - Match Recharge/Home style exactly */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center title */
+  padding: 12px 16px;
+  padding-top: calc(12px + env(safe-area-inset-top));
+  height: calc(60px + env(safe-area-inset-top));
+  
+  /* Default: Transparent */
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.backButton {
+  position: absolute;
+  left: 16px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 8px;
+  margin-left: -8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  opacity: 1;
+  letter-spacing: -0.5px;
+}
+
+/* Filter Section */
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dateRangeRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.dateInputGroup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dateLabel {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.dateInputWrapper {
+  display: flex;
+  align-items: center;
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  gap: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+  height: 42px; /* Fixed height for consistency */
+}
+
+.dateInputWrapper:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(43, 144, 245, 0.3);
+}
+
+.dateDisplay {
+  font-family: inherit;
+  font-size: 14px;
+  color: #fff;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categoryFilter {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  /* Hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.categoryFilter::-webkit-scrollbar {
+  display: none;
+}
+
+.filterChip {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filterChip.active {
+  background: rgba(43, 144, 245, 0.15);
+  border-color: rgba(43, 144, 245, 0.3);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Card Styles - 优化后的布局 */
+.card {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease;
+}
+
+.card:active {
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+/* 每一行：左右两端对齐 */
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.typeName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.amount.income {
+  color: var(--primary-color);
+}
+
+.amount.expense {
+  color: #fff;
+}
+
+.date {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.status {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.status.completed {
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--primary-color);
+}
+
+.status.pending {
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+}
+
+.status.processing {
+  background: rgba(96, 165, 250, 0.1);
+  color: #60a5fa;
+}
+
+/* 备注行 */
+.remarkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.remark {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+  /* 默认单行省略 */
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.remark.expanded {
+  /* 展开时显示全部 */
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.remarkToggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  transition: color 0.2s;
+}
+
+.remarkRow:hover .remarkToggle {
+  color: var(--primary-color);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  color: var(--text-tertiary);
+  gap: 16px;
+}
+
+.emptyText {
+  font-size: 14px;
+}
+
+/* Loading More */
+.loadingMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.loadingText {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* No More */
+.noMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.noMoreText {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
